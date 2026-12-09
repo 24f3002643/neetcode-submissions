@@ -16,14 +16,20 @@ class MyHashMap:
         print(bucket_idx, key, value)
         print(len(self.hash_table))
         temp = self.hash_table[bucket_idx]
-        while temp is not None:
-            if temp.key == key:
-                temp.value = value
-                return
-            if temp.next is None:
-                temp.next = Node(key, value)
+        # while temp is not None:
+        #     if temp.key == key:
+        #         temp.value = value
+        #         return
+        #     if temp.next is None:
+        #         temp.next = Node(key, value)
+        #         return
+        #     temp = temp.next
+        while temp.next is not None:
+            if temp.next.key == key:
+                temp.next.value = value
                 return
             temp = temp.next
+        temp.next = Node(key, value)
 
     def get(self, key: int) -> int:
         bucket_idx = key % self.size
