@@ -15,6 +15,6 @@ class Solution:
         for i in range(m+n):
             nums1[i] = lst1[i]
         
-
+        print(nums1)
         return
                     
